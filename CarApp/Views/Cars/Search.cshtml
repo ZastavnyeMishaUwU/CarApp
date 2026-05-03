@@ -1,0 +1,44 @@
+﻿@model CarApp.Models.Car?
+
+@{
+    ViewData["Title"] = "Пошук автомобіля";
+}
+
+<h1>Пошук автомобіля по моделі</h1>
+
+<form method="get" action="/Cars/Search">
+    <p>
+        <label>Введіть модель автомобіля:</label>
+        <br />
+        <input type="text" name="model" value="@ViewBag.Model" />
+    </p>
+
+    <button type="submit">Знайти</button>
+</form>
+
+<hr />
+
+@if (!string.IsNullOrWhiteSpace(ViewBag.Model))
+{
+    if (Model != null)
+    {
+        <h3>Знайдено автомобіль:</h3>
+
+        <p><b>ID:</b> @Model.Id</p>
+        <p><b>Марка:</b> @Model.Brand</p>
+        <p><b>Модель:</b> @Model.Model</p>
+        <p><b>Рік:</b> @Model.Year</p>
+    }
+    else
+    {
+        <p>Автомобіль з такою моделлю не знайдено.</p>
+    }
+}
+
+<p>
+    <a href="/Cars/Index">Перейти до списку автомобілів</a>
+</p>
+
+<p>
+    <a href="/">Повернутися на головну</a>
+</p>

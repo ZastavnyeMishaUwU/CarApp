@@ -1,0 +1,43 @@
+﻿@model List<CarApp.Models.Car>
+
+@{
+    ViewData["Title"] = "Список автомобілів";
+}
+
+<h1>Список автомобілів</h1>
+
+<p>
+    <a href="/Cars/Create">Додати автомобіль</a>
+</p>
+
+<p>
+    <a href="/Cars/Search">Пошук автомобіля по моделі</a>
+</p>
+
+<table border="1" cellpadding="8">
+    <tr>
+        <th>ID</th>
+        <th>Марка</th>
+        <th>Модель</th>
+        <th>Рік</th>
+    </tr>
+
+    @foreach (var car in Model)
+    {
+        <tr>
+            <td>@car.Id</td>
+            <td>@car.Brand</td>
+            <td>@car.Model</td>
+            <td>@car.Year</td>
+        </tr>
+    }
+</table>
+
+@if (Model.Count == 0)
+{
+    <p>Автомобілів ще немає.</p>
+}
+
+<p>
+    <a href="/">Повернутися на головну</a>
+</p>

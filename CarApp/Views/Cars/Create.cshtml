@@ -1,0 +1,40 @@
+﻿@model CarApp.Models.Car
+
+@{
+    ViewData["Title"] = "Додати автомобіль";
+}
+
+<h1>Додати автомобіль</h1>
+
+@using (Html.BeginForm("Create", "Cars", FormMethod.Post))
+{
+    <p>
+        @Html.LabelFor(model => model.Brand, "Марка")
+        <br />
+        @Html.TextBoxFor(model => model.Brand)
+        <br />
+        @Html.ValidationMessageFor(model => model.Brand)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Model, "Модель")
+        <br />
+        @Html.TextBoxFor(model => model.Model)
+        <br />
+        @Html.ValidationMessageFor(model => model.Model)
+    </p>
+
+    <p>
+        @Html.LabelFor(model => model.Year, "Рік випуску")
+        <br />
+        @Html.TextBoxFor(model => model.Year, new { type = "number" })
+        <br />
+        @Html.ValidationMessageFor(model => model.Year)
+    </p>
+
+    <button type="submit">Додати</button>
+}
+
+<p>
+    <a href="/Cars/Index">Перейти до списку автомобілів</a>
+</p>
